@@ -1,0 +1,17 @@
+{
+  "name": "azm",
+  "version": "6.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/local-notifications": "^6.1.0",
+    "pdfjs-dist": "3.11.174",
+    "quran-json": "3.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0",
+    "esbuild": "^0.21.0"
+  }
+}
