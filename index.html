@@ -56,8 +56,9 @@ textarea{font-size:13px;direction:ltr}
 .bars{display:flex;gap:6px;height:120px}.bars>div{flex:1;text-align:center;display:flex;flex-direction:column;height:100%}.bar{flex:1;display:flex;align-items:flex-end;background:rgba(0,0,0,.25);border-radius:8px;overflow:hidden}.bar i{display:block;width:100%;background:linear-gradient(var(--g),var(--g2))}.bars small{color:var(--m);font-size:11px;margin-top:4px}
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px}.heat i{display:block;aspect-ratio:1;border-radius:4px}
 nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 auto;min-width:72px}
+.pgg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.pgc{aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:var(--m);line-height:1.1}.pgc b{font-size:13px;color:#fff;min-height:15px}.pgc.c1{background:rgba(46,229,157,.25)}.pgc.c2{background:rgba(46,229,157,.55)}.pgc.c3{background:rgba(245,194,107,.55)}.pgc.c4{background:rgba(245,194,107,.9)}.pgc.c4 b,.pgc.c4 small{color:#1b1200}
 </style></head><body><div class="w" id="app"></div>
-<nav><button data-v="today"><b>🏠</b>اليوم</button><button data-v="q"><b>📖</b>القرآن</button><button data-v="adh"><b>🕌</b>الأذكار</button><button data-v="tas"><b>📿</b>المسبحة</button><button data-v="pray"><b>🕋</b>الصلاة</button><button data-v="lib"><b>📚</b>المكتبة</button><button data-v="plans"><b>📋</b>خططي</button><button data-v="more"><b>☰</b>المزيد</button></nav>
+<nav><button data-v="today"><b>🏠</b>اليوم</button><button data-v="q"><b>📖</b>القرآن</button><button data-v="pg"><b>📑</b>صفحاتي</button><button data-v="adh"><b>🕌</b>الأذكار</button><button data-v="tas"><b>📿</b>المسبحة</button><button data-v="pray"><b>🕋</b>الصلاة</button><button data-v="lib"><b>📚</b>المكتبة</button><button data-v="plans"><b>📋</b>خططي</button><button data-v="more"><b>☰</b>المزيد</button></nav>
 <script src="ln.js"></script>
 <script src="lib/pdf.min.js"></script>
 <script>
@@ -108,7 +109,7 @@ function bubble(){const u=occ();if(!S.tasks.length)return'أضف خطتك الأ
  if(l.length){const o=l[0];return msg(o.t,Math.min(S.nag[today()]?.[o.key]?.n||0,5))}
  return`متبقٍ ${r.length} من ${u.length}. لا تؤجّل! ⏳`}
 function render(){
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(NAVM[V]||V)));const nv=document.querySelector('nav .on');if(nv&&nv.scrollIntoView)nv.scrollIntoView({inline:'center',block:'nearest'});const A=$('#app');if(V==='adh')return rAdh(A);if(V==='adhr')return rAdhr(A);if(V==='tas')return rTas(A);if(V==='lib')return rLib(A);if(V==='more')return rMore(A);if(V==='stats')return rStats(A);if(V==='pray')return rPray(A);if(V==='focus')return rFocus(A);if(V==='q')return rQ(A);if(V==='hz')return rHz(A);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(NAVM[V]||V)));const nv=document.querySelector('nav .on');if(nv&&nv.scrollIntoView)nv.scrollIntoView({inline:'center',block:'nearest'});const A=$('#app');if(V==='adh')return rAdh(A);if(V==='adhr')return rAdhr(A);if(V==='tas')return rTas(A);if(V==='lib')return rLib(A);if(V==='more')return rMore(A);if(V==='pg')return rPg(A);if(V==='stats')return rStats(A);if(V==='pray')return rPray(A);if(V==='focus')return rFocus(A);if(V==='q')return rQ(A);if(V==='hz')return rHz(A);
  if(V==='today'){const u=occ(),d=u.filter(o=>isDone(o)).length,p=u.length?d/u.length:0,C=251.3,lv=Math.floor(S.xp/100)+1,hot=u.some(late);
   const hr=new Date().getHours(),gr=hr<5?'ليلة هادئة 🌙':hr<12?'صباح الخير ☀️':hr<17?'طاب يومك 🌤️':hr<21?'مساء الخير 🌆':'ليلة موفقة 🌙',dt=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
   A.innerHTML=`<div class="top"><div><div class="sub">${dt} · v${VER.split(' ')[0]}</div><div class="hi">${gr}</div></div><div class="pills"><span class="pill">🔥 ${streak()}</span><span class="pill gold">🏅 م${lv}</span></div></div>
@@ -155,6 +156,8 @@ const ADH=[
 {m:`اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ`,n:10,s:'رواه الطبراني بإسناد جيد',f:'من صلّى عليَّ حين يصبح عشرًا، وحين يمسي عشرًا، أدركته شفاعتي يوم القيامة.'}
 ];
 const TAS=[['sub','سُبْحَانَ اللَّهِ'],['hamd','الْحَمْدُ لِلَّهِ'],['akbar','اللَّهُ أَكْبَرُ'],['tahlil','لَا إِلَهَ إِلَّا اللَّهُ'],['istigh','أَسْتَغْفِرُ اللَّهَ'],['sbh','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'],['hawq','لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'],['salat','اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ']];
+TAS.splice(5,0,['astg2','أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ'],['astg3','أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ'],['astg4','رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ']);
+const allTas=()=>TAS.concat((S.tas.cu||[]).map(x=>[x.k,x.t]));
 sDef();S.tas=S.tas||{k:'sub',c:{},tg:33,day:{},tot:0};S.am=S.am||'m';
 const adhList=k=>ADH.map((x,i)=>({...x,i})).filter(x=>!x.o||x.o===k);
 const adhD=k=>{const d=S.adh[today()]=S.adh[today()]||{m:{},e:{}};return d[k]};
@@ -189,12 +192,12 @@ function rAdh(A){const mk=k=>{const L=adhList(k),d=adhD(k),dn=L.filter(x=>(d[x.i
 const tN=()=>{const T=S.tas,c=T.c[T.k]||0,g=T.tg;return[c,g,g?(c>0&&c%g===0?g:c%g):c]};
 function rTas(A){const T=S.tas,[c,g,n]=tN();
  A.innerHTML=`<div class="top"><div><div class="sub">اليوم: <span id="tday">${T.day[today()]||0}</span> تسبيحة</div><div class="hi">المسبحة 📿</div></div></div>
- <div style="overflow-x:auto;white-space:nowrap;margin:14px -4px 0">${TAS.map(t=>`<span class="ch ${T.k===t[0]?'on':''}" onclick="tSel('${t[0]}')">${t[1]}</span>`).join('')}</div>
+ <div style="overflow-x:auto;white-space:nowrap;margin:14px -4px 0">${allTas().map(t=>`<span class="ch ${T.k===t[0]?'on':''}" onclick="tSel('${t[0]}')">${t[1]}</span>`).join('')}<span class="ch" onclick="tAdd()">＋ ذكر جديد</span></div>
  <div class="tasw"><svg viewBox="0 0 200 200" width="270" height="270" onclick="tTap()"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee59d"/><stop offset="1" stop-color="#f5c26b"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="rgba(255,255,255,.06)"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="10"/><circle id="tr" cx="100" cy="100" r="86" fill="none" stroke="url(#rg2)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${g?n/g*540:0} 540" transform="rotate(-90 100 100)"/><text id="tn" x="100" y="115" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">${n}</text><text x="100" y="142" text-anchor="middle" font-size="11" fill="#8fb0b0">اضغط للتسبيح</text></svg></div>
- <div class="qf" style="text-align:center;font-size:24px;line-height:2">${TAS.find(t=>t[0]===T.k)[1]}</div>
+ <div class="qf" style="text-align:center;font-size:24px;line-height:2">${(allTas().find(t=>t[0]===T.k)||TAS[0])[1]}</div>
  <div style="text-align:center;color:var(--m);font-size:14px">المجموع: <span id="tc">${c}</span>${g?` · الدورات: <span id="tro">${Math.floor(c/g)}</span>`:''}</div>
  <div style="text-align:center;margin-top:14px"><label style="margin:0 0 4px">الهدف</label>${[33,99,100,1000,0].map(x=>`<span class="ch ${g===x?'on':''}" onclick="tGoal(${x})">${x||'∞'}</span>`).join('')}</div>
- <div class="row"><button class="b s" onclick="tUndo()">↩ تراجع</button><button class="b s" onclick="tReset()">تصفير</button></div>`}
+ <div class="row"><button class="b s" onclick="tUndo()">↩ تراجع</button><button class="b s" onclick="tReset()">تصفير</button></div>${(S.tas.cu||[]).some(x=>x.k===T.k)?'<button class="b d" onclick="tDelCu()">🗑 حذف هذا الذكر</button>':''}`}
 function tUpd(){if(V!=='tas')return;const[c,g,n]=tN(),set=(i,v)=>{const e=$('#'+i);if(e)e.textContent=v};set('tn',n);set('tc',c);set('tday',S.tas.day[today()]||0);set('tro',g?Math.floor(c/g):'');const r=$('#tr');if(r)r.setAttribute('stroke-dasharray',(g?n/g*540:0)+' 540')}
 let tsv=null;function tStore(){clearTimeout(tsv);tsv=setTimeout(()=>localStorage.setItem(K,JSON.stringify(S)),500)}
 function tTap(){const T=S.tas;T.c[T.k]=(T.c[T.k]||0)+1;T.day[today()]=(T.day[today()]||0)+1;T.tot++;const hit=T.tg&&T.c[T.k]%T.tg===0;navigator.vibrate&&navigator.vibrate(hit?[80,60,80,60,220]:12);if(hit)playSnd('chime');tUpd();tStore()}
@@ -515,9 +518,35 @@ function qBm(s,a){const i=S.q.bm.findIndex(b=>b.s===s&&b.a===a);if(i>=0)S.q.bm.s
 function qCopy(s,a){try{navigator.clipboard.writeText(QD[s-1][a-1]+' ﴿'+ar(a)+'﴾ ['+SN[s-1]+']')}catch(e){}closeOv()}
 
 // ===== افتراضيات + إضافات القارئ + الأذكار بالمواقيت =====
-const VER='6.0 · 2026-12-25';
+const VER='6.1 · 2026-12-30';
+// ===== عدّاد صفحات القرآن =====
+const JP=Array.from({length:30},(_,i)=>i===0?1:2+20*i);
+const pgJuz=p=>{let i=0;while(i<29&&JP[i+1]<=p)i++;return i+1};
+const stNow=()=>localStorage.setItem(K,JSON.stringify(S));
+function pgInc(a,b,d){const c=S.pg.c;for(let p=a;p<=b;p++){const v=(c[p]||0)+d;if(v>0)c[p]=v;else delete c[p]}}
+function pgAdd(){const a=Math.round(+$('#pga').value),b=Math.round(+$('#pgb').value||a);if(!(a>=1&&b<=604&&a<=b))return alert('أدخل أرقام صفحات صحيحة من 1 إلى 604 (من ≤ إلى)');
+ pgInc(a,b,1);S.pg.h.push([a,b]);if(S.pg.h.length>40)S.pg.h.shift();S.pg.next=Math.min(604,b+1);stNow();render()}
+function pgUndo(){const l=S.pg.h.pop();if(!l)return;pgInc(l[0],l[1],-1);S.pg.next=l[0];stNow();render()}
+function pgOpen(p){const n=S.pg.c[p]||0;sheet(`<h2>صفحة ${p}</h2><div style="color:var(--m);margin-bottom:6px">الجزء ${pgJuz(p)} · قُرئت <b style="color:var(--g);font-size:20px">${n}</b> مرة</div><div class="row"><button class="b" onclick="pgOne(${p},1)">＋ مرة</button><button class="b s" onclick="pgOne(${p},-1)">− مرة</button></div><button class="b d" onclick="pgOne(${p},0)">تصفير هذه الصفحة</button><button class="b s" onclick="closeOv()">إغلاق</button>`)}
+function pgOne(p,d){if(d===0)delete S.pg.c[p];else pgInc(p,p,d);stNow();closeOv();render()}
+function pgResetAll(){if(!Object.keys(S.pg.c).length)return;if(confirm('تصفير عدّاد كل الصفحات؟ لا يمكن التراجع عن هذا.')&&confirm('تأكيد أخير: سيُمسح كل ما سجّلته.')){S.pg={c:{},h:[],next:1};stNow();render()}}
+function rPg(A){const c=S.pg.c,ks=Object.keys(c),tot=ks.reduce((s,k)=>s+c[k],0),mx=ks.reduce((m,k)=>Math.max(m,c[k]),0),nx=S.pg.next||1,last=S.pg.h.slice(-3).reverse();
+ const card=(n,l)=>`<div class="card" style="flex:1;text-align:center;margin:0;padding:12px 6px"><div style="font-size:24px;font-weight:900;color:var(--g)">${n}</div><div style="color:var(--m);font-size:12px">${l}</div></div>`;
+ let grid='';for(let j=1;j<=30;j++){const a=JP[j-1],b=j===30?604:JP[j]-1;grid+=`<div class="sec" style="margin:14px 4px 6px">الجزء ${j} · ص ${a}–${b}</div><div class="pgg">`;for(let p=a;p<=b;p++){const n=c[p]||0;grid+=`<div class="pgc c${Math.min(n,4)}" onclick="pgOpen(${p})"><small>${p}</small><b>${n||''}</b></div>`}grid+='</div>'}
+ A.innerHTML=`<div class="top"><div><div class="sub">لا يُصفَّر إلا بضغطك أنت</div><div class="hi">صفحاتي 📑</div></div></div>
+ <div class="row" style="margin:14px 0">${card(tot,'مجموع القراءات')}${card(ks.length+'/604','صفحات قرأتها')}${card(mx||0,'أكثر تكرار')}</div>
+ <div class="card"><div class="row"><div><label style="margin-top:0">من صفحة</label><input id="pga" type="number" min="1" max="604" value="${nx}"></div><div><label style="margin-top:0">إلى صفحة</label><input id="pgb" type="number" min="1" max="604" value="${nx}"></div></div>
+ <button class="b" onclick="pgAdd()">＋ قرأتها مرة</button>
+ <div style="color:var(--m);font-size:12px;line-height:1.9;margin:8px 2px 0">مثال: سجّل 1 إلى 5 فتصير كل صفحة ×1. ثم سجّل 1 إلى 3 فتصير الصفحات 1–3 ×2 والباقية ×1.</div>
+ ${last.length?`<div style="color:var(--m);font-size:12px;margin:8px 2px 0">آخر تسجيلات: ${last.map(x=>x[0]===x[1]?'ص '+x[0]:'ص '+x[0]+'–'+x[1]).join(' · ')}</div>`:''}
+ <div class="row"><button class="b s" onclick="pgUndo()">↩ تراجع آخر تسجيل</button><button class="b d" onclick="pgResetAll()">تصفير الكل</button></div></div>
+ <div style="color:var(--m);font-size:12px;margin:0 4px">اضغط أي صفحة لتعديل عدّادها. الألوان: أخضر فاتح مرة، أخضر مرتان، ذهبي ثلاث فأكثر.</div>${grid}`}
+function tAdd(){sheet(`<h2>➕ ذكر جديد</h2><label>نص الذكر</label><input id="tcn" placeholder="مثال: سبحان الله وبحمده"><label>الهدف (اختياري)</label><input id="tcg" type="number" min="0" placeholder="مثال: 100"><button class="b" onclick="tAddSave()">إضافة</button><button class="b s" onclick="closeOv()">إلغاء</button>`)}
+function tAddSave(){const t=($('#tcn').value||'').trim();if(!t)return alert('اكتب نص الذكر');const g=Math.max(0,Math.round(+$('#tcg').value||0));S.tas.cu=S.tas.cu||[];const k='c'+Date.now();S.tas.cu.push({k,t});S.tas.k=k;if(g)S.tas.tg=g;stNow();closeOv();render()}
+function tDelCu(){if(!confirm('حذف هذا الذكر وعدّاده؟'))return;S.tas.cu=(S.tas.cu||[]).filter(x=>x.k!==S.tas.k);delete S.tas.c[S.tas.k];S.tas.k='sub';stNow();render()}
 const NAVM={adhr:'adh',set:'more',stats:'more',focus:'more',hz:'q'};
-function sDef(){S.adh=S.adh||{};S.adhDone=S.adhDone||{};S.lp=S.lp||[];S.lpS=S.lpS||{};S.bk=S.bk||{};S.bm=S.bm||{};S.nt=S.nt||{};S.hz=S.hz||[];S.hzSrc=S.hzSrc||{};S.fs=S.fs||{};S.fl=S.fl||{};S.q=Object.assign({pos:null,bm:[],fs:26},S.q||{});S.loc=S.loc||{n:'إدلب',la:35.9306,lo:36.6339};S.pm=S.pm||{m:'ummalqura',a:1};S.pn=S.pn||{}}
+const _sd0=1;
+function sDef(){S.adh=S.adh||{};S.adhDone=S.adhDone||{};S.lp=S.lp||[];S.lpS=S.lpS||{};S.bk=S.bk||{};S.bm=S.bm||{};S.nt=S.nt||{};S.hz=S.hz||[];S.hzSrc=S.hzSrc||{};S.fs=S.fs||{};S.fl=S.fl||{};S.q=Object.assign({pos:null,bm:[],fs:26},S.q||{});S.loc=S.loc||{n:'إدلب',la:35.9306,lo:36.6339};S.pm=S.pm||{m:'ummalqura',a:1};S.pn=S.pn||{};S.pg=S.pg||{c:{},h:[],next:1}}
 function fabMenu(){sheet(`<h2>إضافة</h2><button class="b" onclick="closeOv();openForm()">➕ مهمة يومية</button><button class="b s" onclick="closeOv();lpForm()">🎯 خطة طويلة (كتاب / دورة)</button><button class="b s" onclick="closeOv();qpForm('read')">📖 ختمة / قراءة القرآن</button><button class="b s" onclick="closeOv();qpForm('hifz')">🧠 خطة حفظ القرآن</button><button class="b s" onclick="closeOv();V='lib';render()">📚 إضافة كتاب للمكتبة</button><button class="b s" onclick="closeOv()">إلغاء</button>`)}
 const bmOf=id=>S.bm[id]=S.bm[id]||[];
 function rdBmUi(){const b=$('#rdbm');if(b&&RD){const on=bmOf(RD.id).includes(RD.cur);b.style.background=on?'var(--g2)':'';b.textContent=on?'🔖 محفوظة':'🔖 علامة'}}
