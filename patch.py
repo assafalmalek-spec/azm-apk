@@ -314,4 +314,13 @@ _ks = os.path.expanduser('~/.android'); os.makedirs(_ks, exist_ok=True)
 if os.path.exists('signing.keystore'):
     shutil.copy('signing.keystore', _ks + '/debug.keystore'); print('stable signing key restored')
 
+# ---------- رقم الإصدار يزيد مع كل بناء ----------
+_g = 'android/app/build.gradle'
+if os.path.exists(_g):
+    _t = open(_g, encoding='utf8').read()
+    _n = os.environ.get('GITHUB_RUN_NUMBER', '1')
+    _t = __import__('re').sub(r'versionCode \d+', 'versionCode ' + _n, _t)
+    _t = __import__('re').sub(r'versionName "[^"]*"', 'versionName "6.' + _n + '"', _t)
+    open(_g, 'w', encoding='utf8').write(_t); print('versionCode =', _n)
+
 print('patched')
